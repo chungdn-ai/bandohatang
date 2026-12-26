@@ -1326,6 +1326,9 @@ $('#tim').oninput=cham(()=>{const g=$('#goiy'),s=$('#tim').value.trim();if(s.len
  for(const t of T){if(m){const k=+m[1]*1000+ +m[2],p=tai(t,k);R.push(h('button',{onclick:xong(()=>{if(!p)return bao('Lý trình này chưa có mốc tọa độ');map.setView(lech(p,16),Math.max(map.getZoom(),16));moTuyen(t,k,L.latLng(p))})},tenT(t)+' · '+kmt(k)))}else R.push(h('button',{onclick:xong(()=>{F.tuyen.add(t);capNhat()})},'Tuyến: '+tenT(t)))}
  if(!m){for(const p of dmuc('Phường, xã, đặc khu (94)').filter(p=>khongdau(p).includes(q)).slice(0,3))R.push(h('button',{onclick:xong(()=>{F.xa=p;$('#lxa').value=p;capNhat()})},p));const w=q.split(/\s+/),co=new Set;let n=0;for(const b of['THEO_DOI','GPTC_VITRI','TAI_SAN'])for(const x of D[b].values())if(n<14&&w.every(k=>x.tim.includes(k))&&!co.has(x.ct||x.ma)){co.add(x.ct||x.ma);n++;R.push(h('button',{class:'gy',onclick:xong(()=>mo(x,true))},bt(x.ic,x.mau),h('span',{},ngan(x.ten,80),h('small',{},[x.tuyen,soVB(x)||x.ma].filter(Boolean).join(' · ')))))}}
  g.replaceChildren(...(R.length?R:[h('p',{class:'tt',style:'padding:0 12px'},'Không tìm thấy')]));g.hidden=false},120);
+$('#tim').onfocus=()=>{if($('#tim').value.trim().length>1)$('#tim').oninput()};
+/* Enter chọn kết quả đầu; gõ xong bấm Enter ngay thì chờ hết nhịp gợi ý rồi mới chọn */
+$('#tim').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();$('#tim').oninput();setTimeout(()=>{if(!$('#goiy').hidden)$('#goiy button')?.click()},180)};
 document.addEventListener('click',e=>{if(!e.target.closest('.tim'))$('#goiy').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if(!$('#goiy').hidden)$('#goiy').hidden=true;else dongCT()}});
 (async()=>{if(window.THU){THE=window.THU;$('#thu').hidden=false;await nap();return}try{THE=localStorage.getItem('cv_the')||''}catch(e){}if(THE)try{await nap();return}catch(e){if(THE){hienVao(e.message);return}}if($('#vao').hidden)hienVao('')})();
